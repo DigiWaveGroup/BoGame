@@ -477,6 +477,10 @@ function render(){const g=dc;g.setTransform(1,0,0,1,0,0);g.drawImage(STATIC,0,0)
     else if(f.k==='ring'){g.strokeStyle=`rgba(${f.c},${a})`;g.lineWidth=3*a;g.beginPath();g.ellipse(f.x,f.y,8+f.t*90,(8+f.t*90)*.35,0,0,7);g.stroke()}}g.globalAlpha=1;
   for(const b of G.bolts){const a=1-b.t/b.life;g.save();g.globalCompositeOperation='lighter';g.lineJoin='round';for(const[lw,c]of[[6,`rgba(80,200,255,${.35*a})`],[2.4,`rgba(150,240,255,${a})`],[1,`rgba(255,255,255,${a})`]]){g.strokeStyle=c;g.lineWidth=lw;g.beginPath();b.pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()}g.restore()}
   drawHands(g);
+  if(window.HD2D&&HD2D.on){const gl=[];for(const b of G.balls){if(b.held||b.res)continue;const[x,y,s]=P3(...b.p);if(b.fm===2)gl.push([OX+x*SC,OY+y*SC,BR*s*SC*5,'255,140,40',.9]);else if(b.fm===1)gl.push([OX+x*SC,OY+y*SC,BR*s*SC*4,'90,230,255',.6])}
+    for(const r of G.robots){const c=P3(r.hx,r.hy,r.hz);gl.push([OX+c[0]*SC,OY+c[1]*SC,26*SC,'255,40,60',.4])}
+    HD2D.post(g,{x:0,y:0,w:CW,h:CH,t:G.t,bloom:.55,pow:2,glows:gl,dof:[.03,.11,.93,.995],vig:.35,grade:['rgba(200,60,255,.4)','rgba(40,220,255,.35)'],
+      motes:{n:26,key:'bb',col:G.streak>=5?'255,170,60':'255,90,220',vy:G.streak>=5?-10:-2,a:.4,r:.004}})}
   g.setTransform(1,0,0,1,0,0);g.drawImage(OVL,0,0);g.setTransform(SC,0,0,SC,OX,OY);
   if(G.streak>=5){fireBorder(g,G.t);speedLines(g,G.t,'#ffd090')}else if(G.streak>=3){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.25+.1*Math.sin(G.t*8);const L2=-OX/SC,R2=W+OX/SC,B2=H+OY/SC;const gg=g.createLinearGradient(0,B2-60,0,B2);gg.addColorStop(0,'rgba(80,230,255,0)');gg.addColorStop(1,'rgba(80,230,255,.8)');g.fillStyle=gg;g.fillRect(L2,B2-60,R2-L2,60);g.restore()}
   for(const t of G.tx){if(t.t<0)continue;const life=t.big>=2?1.6:1.3,k=t.t/life,big=t.big||0,sz=big>=3?26:big===2?20:big?15:11,sc=big?(t.t<.15?t.t/.15*1.25:1.25-Math.min(.25,(t.t-.15)*2)):1;

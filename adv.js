@@ -640,6 +640,11 @@ function render(){
   drawFX();
   lighting(cx,ct);foreground(cx,ct);
   dc.setTransform(1,0,0,1,0,0);
+  if(window.HD2D&&HD2D.on){const gl=[],wc=ct>.5?'255,150,80':'255,225,160';for(let i=Math.floor((cx-60)/112);i*112+40<cx+LW+60;i++){const x=i*112+40;gl.push([toX(x),toY(G.camY+13),24*SC,wc,.85])}
+    for(const p of G.pr)gl.push([toX(p.x),toY(p.y),16*SC,'255,160,60',.8]);if(pl.fire>0)gl.push([toX(pl.x+pl.w/2),toY(pl.y+pl.h/2),44*SC,'255,140,40',.6]);
+    for(const e of G.en)if(e.k==='fire'&&!e.dead)gl.push([toX(e.x+e.w/2),toY(e.y),20*SC,'255,120,40',.6]);for(const it of G.it)gl.push([toX(it.x+5),toY(it.y+5),9*SC,'255,230,120',.45]);
+    HD2D.post(dc,{x:OX,y:OY,w:LW*SC,h:VH*SC,t:G.time,bloom:.4,pow:3,glows:gl,dof:[.05,.14,.88,.97],vig:.42,
+      grade:ct>.5?['rgba(120,60,200,.45)','rgba(255,120,60,.4)']:['rgba(60,150,190,.45)','rgba(255,190,110,.35)']})}
   for(const d of G.dust){d.x+=d.vx/60;d.y+=d.vy/60;if(d.y<0){d.y=LH;d.x=Math.random()*LW}if(d.x<0)d.x+=LW;if(d.x>LW)d.x-=LW;dc.globalAlpha=.3*d.s;dc.strokeStyle='#fff';dc.lineWidth=SC*.25;dc.beginPath();dc.arc(OX+d.x*SC,OY+(d.y-G.camY*.5)*SC,(.8+d.s)*SC,0,7);dc.stroke()}
   dc.globalAlpha=1;
   if(G.flash>0){dc.fillStyle=`rgba(255,250,220,${G.flash*2.2})`;dc.fillRect(0,0,DW,DH)}

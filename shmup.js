@@ -430,7 +430,17 @@ function render(t){dc.setTransform(1,0,0,1,0,0);dc.fillStyle='#05070d';dc.fillRe
   drawItems(g,t);drawBullets(g,t);
   drawGren(g,t);
   if(G.state!=='over'&&!(P.inv>0&&(t*14|0)%2)){if(P.stealth>0){g.save();g.globalCompositeOperation='lighter';const sr=22+Math.sin(t*6)*2,sg=g.createRadialGradient(P.x,P.y,2,P.x,P.y,sr);sg.addColorStop(0,'rgba(170,100,255,.45)');sg.addColorStop(1,'rgba(120,40,200,0)');g.fillStyle=sg;g.beginPath();g.arc(P.x,P.y,sr,0,7);g.fill();g.restore();g.globalAlpha=(P.stealth<2&&(t*10|0)%2)?.65:.38+Math.sin(t*9)*.08}drawAura(g,P,t,false);drawJet(g,P.x,P.y,1,t,P.bank,{fire:G.state==='play'&&P.ft>.04});drawAura(g,P,t,true);g.globalAlpha=1;if(P.tx!==undefined||P.inv>0){g.beginPath();g.arc(P.x,P.y,P.r,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=.6;g.strokeStyle='#ff2a5a';g.stroke()}}
-  drawFX(g,t);drawClouds(g,true);drawTexts(g);
+  drawFX(g,t);drawClouds(g,true);
+  if(window.HD2D&&HD2D.on){const X=v=>OX+(v+sh)*SC,Y=v=>OY+v*SC,gl=[],s2=G.stage===2;
+    for(const b of G.bul)gl.push([X(b.x),Y(b.y),7*SC,'255,190,90',.55]);for(const b of G.eb)gl.push([X(b.x),Y(b.y),6*SC,'255,70,150',.5]);
+    for(const f of G.fx)if(f.k==='boom')gl.push([X(f.x),Y(f.y),34*(f.s||1)*SC,'255,160,60',1-f.t/f.life]);
+    if(G.state!=='over')gl.push([X(P.x),Y(P.y+13),11*SC,'120,200,255',.7]);
+    const bw=W*SC,bh=H*SC,sun=s2?'210,255,170':'255,240,200';
+    HD2D.post(dc,{x:OX,y:OY,w:bw,h:bh,t,bloom:.6,pow:2,glows:gl,dof:[.05,.15,.9,.97],vig:.45,
+      beams:[[OX,OY,OX+bw*.6,OY+bh*.7,[OX,OY,OX+bw*.18,OY,OX+bw*.75,OY+bh,OX+bw*.45,OY+bh],sun,.07+.02*Math.sin(t*.7)],[OX,OY,OX+bw*.4,OY+bh*.8,[OX,OY+bh*.05,OX,OY+bh*.2,OX+bw*.3,OY+bh,OX+bw*.12,OY+bh],sun,.05]],
+      grade:s2?['rgba(40,120,80,.5)','rgba(255,190,110,.4)']:['rgba(70,140,255,.45)','rgba(255,180,100,.4)'],
+      motes:{n:22,key:'shm'+G.stage,col:s2?'200,255,150':'255,250,230',vy:s2?-3:8,a:.3,r:.007}})}
+  drawTexts(g);
   if(G.flash>0){g.fillStyle=`rgba(255,250,230,${Math.min(.8,G.flash*2)})`;g.fillRect(0,0,W,H)}
   if(G.state==='play'||G.state==='bossdie'||G.state==='pause')hud(g);
   dc.restore();dc.lineWidth=Math.max(3,SC*1.2);dc.strokeStyle=INK;dc.strokeRect(OX,OY,W*SC,H*SC)}
